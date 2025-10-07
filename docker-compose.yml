@@ -1,0 +1,252 @@
+# Docker Compose file for scalable architecture study project
+# Educational project demonstrating modern microservices architecture
+# 
+# Official Docker Compose documentation: https://docs.docker.com/compose/
+# Compose file reference: https://docs.docker.com/compose/compose-file/
+
+services:
+  # MongoDB Database - Document-oriented NoSQL database
+  # Official MongoDB Docker image: https://hub.docker.com/_/mongo
+  # MongoDB documentation: https://docs.mongodb.com/
+  mongodb:
+    image: mongo:8
+    container_name: mongodb
+    environment:
+      # MongoDB initialization variables - Admin user for initial setup only
+      # Reference: https://hub.docker.com/_/mongo#environment-variables
+      # Best practice: Admin user should only be used for initial database setup
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: admin_temp_password
+      MONGO_INITDB_DATABASE: products
+    ports:
+      - "27017:27017"  # Standard MongoDB port
+    volumes:
+      # Persistent data storage
+      # Docker volumes documentation: https://docs.docker.com/storage/volumes/
+      - mongodb_data:/data/db
+      # Database initialization script creates application-specific user
+      # MongoDB init scripts: https://hub.docker.com/_/mongo#initializing-a-fresh-instance
+      - ./db/mongo/mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro
+    networks:
+      - backend
+    # Health check to ensure MongoDB is ready
+    # Docker health checks: https://docs.docker.com/engine/reference/builder/#healthcheck
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Redis - In-memory data structure store for Kong rate limiting
+  # Official Redis Docker image: https://hub.docker.com/_/redis
+  # Redis documentation: https://redis.io/documentation
+  redis:
+    image: redis:7-alpine  # Alpine variant for smaller image size
+    container_name: redis
+    ports:
+      - "6379:6379"  # Standard Redis port
+    networks:
+      - backend
+    # Health check using Redis CLI ping command
+    # Redis PING command: https://redis.io/commands/ping
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # Spring Boot API instances - Multiple instances for load balancing demonstration
+  # Spring Boot documentation: https://spring.io/projects/spring-boot
+  # Spring Boot with Docker: https://spring.io/guides/gs/spring-boot-docker/
+  
+  # API Instance 1
+  api1:
+    build: ./api
+    container_name: api1
+    environment:
+      # Spring Data MongoDB connection using application-specific user
+      # Security best practice: Use dedicated application user, not admin
+      # Spring Data MongoDB reference: https://docs.spring.io/spring-data/mongodb/docs/current/reference/html/
+      SPRING_DATA_MONGODB_URI: mongodb://products_app:products_secure_2024@mongodb:27017/products?authSource=products
+      SERVER_PORT: 8080
+    # Dependency management with health check conditions
+    # Docker Compose depends_on: https://docs.docker.com/compose/compose-file/#depends_on
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    networks:
+      - backend
+    # Spring Boot Actuator health endpoint
+    # Actuator documentation: https://docs.spring.io/spring-boot/docs/current/reference/html/actuator.html
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  # API Instance 2 - Identical configuration for load balancing
+  api2:
+    build: ./api
+    container_name: api2
+    environment:
+      SPRING_DATA_MONGODB_URI: mongodb://products_app:products_secure_2024@mongodb:27017/products?authSource=products
+      SERVER_PORT: 8080
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  # API Instance 3 - Third instance for demonstrating horizontal scaling
+  api3:
+    build: ./api
+    container_name: api3
+    environment:
+      SPRING_DATA_MONGODB_URI: mongodb://products_app:products_secure_2024@mongodb:27017/products?authSource=products
+      SERVER_PORT: 8080
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  # HAProxy Load Balancer - Distributes traffic across API instances
+  # HAProxy documentation: https://www.haproxy.org/download/2.8/doc/configuration.txt
+  # HAProxy Docker image: https://hub.docker.com/_/haproxy
+  haproxy:
+    build: ./lb
+    container_name: haproxy
+    ports:
+      - "8080:8080"  # Load balancer endpoint
+    # Wait for all API instances to be healthy before starting
+    depends_on:
+      api1:
+        condition: service_healthy
+      api2:
+        condition: service_healthy
+      api3:
+        condition: service_healthy
+    networks:
+      - backend
+    # HAProxy stats endpoint for health monitoring
+    # HAProxy stats: https://www.haproxy.org/download/2.8/doc/configuration.txt#4-stats
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  # Kong API Gateway - API management and rate limiting
+  # Kong documentation: https://docs.konghq.com/
+  # Kong Docker installation: https://docs.konghq.com/gateway/latest/install-and-run/docker/
+  kong:
+    image: kong:3.4  # Kong Gateway version 3.4
+    container_name: kong
+    environment:
+      # Kong configuration for DB-less mode
+      # Kong configuration reference: https://docs.konghq.com/gateway/latest/reference/configuration/
+      KONG_DATABASE: "off"  # DB-less mode using declarative configuration
+      KONG_DECLARATIVE_CONFIG: /kong/declarative/kong.yml
+      # Logging configuration
+      KONG_PROXY_ACCESS_LOG: /dev/stdout
+      KONG_ADMIN_ACCESS_LOG: /dev/stdout
+      KONG_PROXY_ERROR_LOG: /dev/stderr
+      KONG_ADMIN_ERROR_LOG: /dev/stderr
+      KONG_ADMIN_LISTEN: 0.0.0.0:8001  # Admin API port
+    ports:
+      - "8000:8000"  # Kong proxy port
+      - "8001:8001"  # Kong admin API port
+    volumes:
+      # Declarative configuration file
+      # Kong declarative configuration: https://docs.konghq.com/gateway/latest/production/deployment-topologies/db-less-and-declarative-config/
+      - ./gateway:/kong/declarative
+    depends_on:
+      haproxy:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - backend   # Connect to backend services
+      - frontend  # Connect to frontend network
+    # Kong health check using built-in health endpoint
+    # Kong health checks: https://docs.konghq.com/gateway/latest/reference/health-checks-circuit-breakers/
+    healthcheck:
+      test: ["CMD", "kong", "health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  # React SPA Frontend - Single Page Application
+  # React documentation: https://react.dev/
+  # Create React App: https://create-react-app.dev/
+  frontend:
+    build: ./app
+    container_name: frontend
+    networks:
+      - frontend
+    # Health check for React development server
+    # Note: In production, this would be served by NGINX
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  # NGINX Reverse Proxy - Web server and reverse proxy
+  # NGINX documentation: https://nginx.org/en/docs/
+  # NGINX Docker image: https://hub.docker.com/_/nginx
+  nginx:
+    build: ./proxy
+    container_name: nginx
+    ports:
+      - "80:80"  # Standard HTTP port
+    volumes:
+      # Static file serving for product images
+      # NGINX serving static content: https://nginx.org/en/docs/beginners_guide.html#static
+      - ./proxy/images:/usr/share/nginx/html/images
+    depends_on:
+      frontend:
+        condition: service_healthy
+      kong:
+        condition: service_healthy
+    networks:
+      - frontend
+    # NGINX health check endpoint (configured in nginx.conf)
+    # NGINX health checks: https://nginx.org/en/docs/http/ngx_http_upstream_module.html#health_check
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+# Named volumes for persistent data storage
+# Docker volumes documentation: https://docs.docker.com/storage/volumes/
+volumes:
+  mongodb_data:  # Persistent MongoDB data
+
+# Custom networks for service isolation and communication
+# Docker networking: https://docs.docker.com/network/
+networks:
+  frontend:
+    driver: bridge  # Bridge network for frontend services
+  backend:
+    driver: bridge  # Bridge network for backend services
