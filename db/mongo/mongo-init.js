@@ -147,23 +147,37 @@ function initializeDatabase() {
             // Index for UUID queries (primary key)
             db.products.createIndex({ "uuid": 1 }, { unique: true });
             
-            // Index for name searches
+            // Index for name field (matches @Indexed annotation in ProductEntity)
+            // Educational: This matches the @Indexed annotation on the name field
+            // Reference: https://docs.spring.io/spring-data/mongodb/docs/current/reference/html/#mongo.core.index-annotation
+            db.products.createIndex({ "name": 1 });
+            
+            // Text index for name and description searches
+            // Educational: Enables full-text search capabilities
+            // Reference: https://docs.mongodb.com/manual/core/index-text/
             db.products.createIndex({ "name": "text", "description": "text" });
             
-            // Index for price and commission queries
+            // Index for price queries (for filtering and sorting)
             db.products.createIndex({ "price": 1 });
+            
+            // Index for commission queries (for affiliate filtering)
             db.products.createIndex({ "commission": 1 });
             
-            // Index for date queries
+            // Index for date queries (for temporal filtering)
             db.products.createIndex({ "dateCreated": 1 });
             db.products.createIndex({ "lastUpdated": 1 });
+            
+            // Compound index for price and commission (for complex queries)
+            // Educational: Compound indexes support queries on multiple fields
+            // Reference: https://docs.mongodb.com/manual/core/index-compound/
+            db.products.createIndex({ "price": 1, "commission": 1 });
             
             // Compound index for affiliate queries
             db.affiliates.createIndex({ "productUuid": 1, "affiliateEmail": 1 }, { unique: true });
             
             return true;
         },
-        'Successfully created database indexes',
+        'Successfully created database indexes including @Indexed fields',
         'Failed to create database indexes'
     ) && success;
 

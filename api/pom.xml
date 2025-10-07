@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    
+    <!-- Spring Boot Parent - provides dependency management and plugin configuration -->
+    <!-- Spring Boot documentation: https://docs.spring.io/spring-boot/docs/current/reference/html/ -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.5.6</version>
+        <relativePath/> <!-- lookup parent from repository -->
+    </parent>
+    
+    <!-- Project coordinates -->
+    <groupId>me.clementino</groupId>
+    <artifactId>products-api</artifactId>
+    <version>1.0.0</version>
+    <name>products-api</name>
+    <description>Educational Products API for scalable architecture demonstration</description>
+    
+    <!-- Version properties for dependency management -->
+    <!-- Educational: Centralized version management for easier maintenance -->
+    <properties>
+        <!-- Java Configuration -->
+        <java.version>25</java.version>
+        <maven.compiler.source>25</maven.compiler.source>
+        <maven.compiler.target>25</maven.compiler.target>
+        
+        <!-- Documentation Libraries -->
+        <springdoc.version>2.2.0</springdoc.version>
+        
+        <!-- Code Generation Libraries -->
+        <lombok.version>1.18.30</lombok.version>
+        
+        <!-- Testing Libraries -->
+        <testcontainers.version>1.19.1</testcontainers.version>
+        
+        <!-- Maven Plugin Versions -->
+        <maven-compiler-plugin.version>3.11.0</maven-compiler-plugin.version>
+        <maven-surefire-plugin.version>3.1.2</maven-surefire-plugin.version>
+    </properties>
+    
+    <dependencies>
+        <!-- ================================ -->
+        <!-- SPRING BOOT CORE DEPENDENCIES   -->
+        <!-- ================================ -->
+        
+        <!-- Spring Boot Web Starter - REST API capabilities -->
+        <!-- Includes Spring MVC, Tomcat, Jackson for JSON processing -->
+        <!-- Reference: https://docs.spring.io/spring-boot/docs/current/reference/html/web.html -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        
+        <!-- Spring Data MongoDB - MongoDB integration -->
+        <!-- Provides repository pattern and automatic query generation -->
+        <!-- Reference: https://docs.spring.io/spring-data/mongodb/docs/current/reference/html/ -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-mongodb</artifactId>
+        </dependency>
+        
+        <!-- Spring Boot Actuator - Health checks and monitoring -->
+        <!-- Essential for production monitoring and Docker health checks -->
+        <!-- Reference: https://docs.spring.io/spring-boot/docs/current/reference/html/actuator.html -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+        
+        <!-- Spring Boot Validation - Bean validation with Hibernate Validator -->
+        <!-- Provides @Valid, @NotNull, @Size annotations -->
+        <!-- Reference: https://docs.spring.io/spring-boot/docs/current/reference/html/io.html#io.validation -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+        
+        <!-- ================================ -->
+        <!-- CODE GENERATION DEPENDENCIES    -->
+        <!-- ================================ -->
+        
+        <!-- Lombok - Reduces boilerplate code -->
+        <!-- Automatically generates getters, setters, constructors, etc. -->
+        <!-- Reference: https://projectlombok.org/features/all -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>${lombok.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        
+        <!-- ================================ -->
+        <!-- DOCUMENTATION DEPENDENCIES      -->
+        <!-- ================================ -->
+        
+        <!-- Springdoc OpenAPI - Swagger documentation generation -->
+        <!-- Automatically generates API documentation from annotations -->
+        <!-- Reference: https://springdoc.org/ -->
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+            <version>${springdoc.version}</version>
+        </dependency>
+        
+        <!-- ================================ -->
+        <!-- TEST DEPENDENCIES               -->
+        <!-- ================================ -->
+        
+        <!-- Spring Boot Test Starter - Testing framework -->
+        <!-- Includes JUnit 5, Mockito, AssertJ, Hamcrest -->
+        <!-- Reference: https://docs.spring.io/spring-boot/docs/current/reference/html/spring-boot-features.html#boot-features-testing -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        
+        <!-- Testcontainers MongoDB - Integration testing with real MongoDB -->
+        <!-- Educational: Demonstrates testing with actual database -->
+        <!-- Reference: https://www.testcontainers.org/modules/databases/mongodb/ -->
+        <dependency>
+            <groupId>org.testcontainers</groupId>
+            <artifactId>mongodb</artifactId>
+            <version>${testcontainers.version}</version>
+            <scope>test</scope>
+        </dependency>
+        
+        <!-- Testcontainers JUnit 5 integration -->
+        <dependency>
+            <groupId>org.testcontainers</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>${testcontainers.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+    
+    <build>
+        <plugins>
+            <!-- Spring Boot Maven Plugin - Creates executable JAR -->
+            <!-- Enables 'mvn spring-boot:run' and creates fat JAR -->
+            <!-- Reference: https://docs.spring.io/spring-boot/docs/current/maven-plugin/reference/htmlsingle/ -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <!-- Educational: Enables building optimized Docker images -->
+                    <layers>
+                        <enabled>true</enabled>
+                    </layers>
+                </configuration>
+            </plugin>
+            
+            <!-- Maven Compiler Plugin - Java compilation configuration -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>${maven-compiler-plugin.version}</version>
+                <configuration>
+                    <source>${java.version}</source>
+                    <target>${java.version}</target>
+                    <!-- Educational: Enable preview features if needed -->
+                    <compilerArgs>
+                        <arg>--enable-preview</arg>
+                    </compilerArgs>
+                </configuration>
+            </plugin>
+            
+            <!-- Maven Surefire Plugin - Unit test execution -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>${maven-surefire-plugin.version}</version>
+                <configuration>
+                    <!-- Educational: Enable preview features for tests -->
+                    <argLine>--enable-preview</argLine>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
