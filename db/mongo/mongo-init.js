@@ -23,14 +23,6 @@ function checkOperation(operation, successMessage, errorMessage) {
     }
 }
 
-// Helper function to generate UUID
-function generateUUID() {
-    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
-        var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
-        return v.toString(16);
-    });
-}
-
 // Main initialization function
 function initializeDatabase() {
     let success = true;
@@ -62,8 +54,7 @@ function initializeDatabase() {
             if (!existing) {
                 return db.products.insertMany([
                     {
-                        "_class": "com.example.products.entity.ProductEntity",
-                        "uuid": generateUUID(),
+                        "_class": "me.clementino.products.entity.ProductEntity",
                         "name": "Digital Marketing Course",
                         "description": "Complete digital marketing course covering SEO, social media, and paid advertising strategies",
                         "price": 299.99,
@@ -74,8 +65,7 @@ function initializeDatabase() {
                         "version": 0
                     },
                     {
-                        "_class": "com.example.products.entity.ProductEntity",
-                        "uuid": generateUUID(),
+                        "_class": "me.clementino.products.entity.ProductEntity",
                         "name": "Web Development Bootcamp",
                         "description": "Full-stack web development bootcamp with React, Node.js, and MongoDB",
                         "price": 499.99,
@@ -86,8 +76,7 @@ function initializeDatabase() {
                         "version": 0
                     },
                     {
-                        "_class": "com.example.products.entity.ProductEntity",
-                        "uuid": generateUUID(),
+                        "_class": "me.clementino.products.entity.ProductEntity",
                         "name": "Data Science Fundamentals",
                         "description": "Introduction to data science with Python, pandas, and machine learning basics",
                         "price": 399.99,
@@ -98,8 +87,7 @@ function initializeDatabase() {
                         "version": 0
                     },
                     {
-                        "_class": "com.example.products.entity.ProductEntity",
-                        "uuid": generateUUID(),
+                        "_class": "me.clementino.products.entity.ProductEntity",
                         "name": "Mobile App Development",
                         "description": "Learn to build mobile apps with React Native for iOS and Android",
                         "price": 349.99,
@@ -110,8 +98,7 @@ function initializeDatabase() {
                         "version": 0
                     },
                     {
-                        "_class": "com.example.products.entity.ProductEntity",
-                        "uuid": generateUUID(),
+                        "_class": "me.clementino.products.entity.ProductEntity",
                         "name": "Cloud Architecture Masterclass",
                         "description": "Master cloud architecture with AWS, Docker, and Kubernetes",
                         "price": 599.99,
@@ -122,8 +109,7 @@ function initializeDatabase() {
                         "version": 0
                     },
                     {
-                        "_class": "com.example.products.entity.ProductEntity",
-                        "uuid": generateUUID(),
+                        "_class": "me.clementino.products.entity.ProductEntity",
                         "name": "UI/UX Design Course",
                         "description": "Complete UI/UX design course with Figma, user research, and prototyping",
                         "price": 249.99,
@@ -144,9 +130,6 @@ function initializeDatabase() {
     // Create indexes for better performance
     success = checkOperation(
         () => {
-            // Index for UUID queries (primary key)
-            db.products.createIndex({ "uuid": 1 }, { unique: true });
-            
             // Index for name field (matches @Indexed annotation in ProductEntity)
             // Educational: This matches the @Indexed annotation on the name field
             // Reference: https://docs.spring.io/spring-data/mongodb/docs/current/reference/html/#mongo.core.index-annotation
@@ -173,7 +156,7 @@ function initializeDatabase() {
             db.products.createIndex({ "price": 1, "commission": 1 });
             
             // Compound index for affiliate queries
-            db.affiliates.createIndex({ "productUuid": 1, "affiliateEmail": 1 }, { unique: true });
+            db.affiliates.createIndex({ "productId": 1, "affiliateEmail": 1 }, { unique: true });
             
             return true;
         },

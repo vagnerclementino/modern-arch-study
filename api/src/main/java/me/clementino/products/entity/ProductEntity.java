@@ -62,11 +62,11 @@ public class ProductEntity {
 
     /**
      * Unique identifier for the product
-     * Educational: Using String UUID for better distribution in MongoDB
+     * Educational: MongoDB automatically generates ObjectId for _id field
+     * Spring Data MongoDB maps 'id' property to '_id' field automatically
      */
     @Id
-    @Builder.Default
-    private String uuid = UUID.randomUUID().toString();
+    private String id;
 
     /**
      * Product name - indexed for search performance
