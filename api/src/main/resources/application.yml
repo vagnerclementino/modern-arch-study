@@ -1,0 +1,65 @@
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    context-path: /api
+  compression:
+    enabled: true
+    mime-types: text/html,text/xml,text/plain,text/css,text/javascript,application/javascript,application/json
+    min-response-size: 1024
+
+spring:
+  application:
+    name: ${APP_NAME:api-product-affiliation}
+  
+  data:
+    mongodb:
+      uri: mongodb://${MONGO_USERNAME}:${MONGO_PASSWORD}@${MONGO_HOST:mongo}:${MONGO_PORT:27017}/${MONGO_DATABASE:products}
+      uuid-representation: standard
+  
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+      indent-output: true
+    deserialization:
+      fail-on-unknown-properties: false
+    default-property-inclusion: non_null
+    mapper:
+      accept-case-insensitive-enums: true
+    default-typing: none
+    visibility:
+      field: any
+      getter: none
+      setter: none
+      creator: any
+
+# Actuator Configuration - Only Health Endpoint Exposed
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+        exclude: info, metrics, env, beans, configprops, mappings, scheduledtasks, httptrace, auditevents, conditions, flyway, liquibase, loggers, heapdump, threaddump, prometheus
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: never
+      show-components: never
+
+logging:
+  level:
+    me.clementino: INFO
+    org.springframework.data.mongodb: WARN
+    org.springframework.web: WARN
+    org.mongodb.driver: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+    operations-sorter: method
+    tags-sorter: alpha
+  show-actuator: true

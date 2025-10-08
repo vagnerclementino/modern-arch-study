@@ -1,0 +1,13 @@
+# MongoDB Configuration
+export MONGO_DATABASE=products
+export MONGO_USERNAME=products_app
+export MONGO_PASSWORD=products_secure_2024
+export MONGO_HOST=mongo
+export MONGO_PORT=27017
+
+# Spring Boot Configuration
+export SPRING_PROFILES_ACTIVE=local
+export SERVER_PORT=8080
+
+# Application Configuration
+export APP_NAME=api-product-affiliation

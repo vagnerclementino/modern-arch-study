@@ -132,6 +132,59 @@ sequenceDiagram
 └── README.md             # This file
 ```
 
+## 🌍 Environment Variables
+
+This project uses [direnv](https://direnv.net/) for automatic environment variable management. Environment variables are loaded automatically when you enter the project directory.
+
+### Setup Environment Variables
+
+1. **Install direnv** (if not already installed):
+   ```bash
+   # macOS
+   brew install direnv
+   
+   # Ubuntu/Debian
+   sudo apt install direnv
+   
+   # Add to your shell profile (~/.bashrc, ~/.zshrc)
+   eval "$(direnv hook bash)"  # for bash
+   eval "$(direnv hook zsh)"   # for zsh
+   ```
+
+2. **Copy environment template**:
+   ```bash
+   cp .envrc.example .envrc
+   ```
+
+3. **Allow direnv to load variables**:
+   ```bash
+   direnv allow
+   ```
+
+### Available Environment Variables
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `MONGO_DATABASE` | `products` | MongoDB database name |
+| `MONGO_USERNAME` | `products_app` | MongoDB application user |
+| `MONGO_PASSWORD` | `products_secure_2024` | MongoDB user password |
+| `MONGO_HOST` | `mongo` | MongoDB host (container name) |
+| `MONGO_PORT` | `27017` | MongoDB port |
+| `SPRING_PROFILES_ACTIVE` | `local` | Spring Boot active profile |
+| `SERVER_PORT` | `8080` | API server port |
+| `APP_NAME` | `api-product-affiliation` | Application name |
+
+### Environment Files
+
+- **`.envrc.example`**: Template with default values (committed to git)
+- **`.envrc`**: Your local environment variables (ignored by git)
+
+> [!TIP]
+> **Automatic Loading**: When you `cd` into the project directory, direnv automatically loads the environment variables from `.envrc`. When you leave the directory, the variables are unloaded.
+
+> [!NOTE]
+> **Security**: The `.envrc` file is gitignored to prevent accidental commit of sensitive credentials. Always use `.envrc.example` as a template.
+
 ## 🚀 Quick Start
 
 > [!WARNING]
@@ -141,6 +194,7 @@ sequenceDiagram
 - Docker and Docker Compose
 - Make (for automation commands)
 - curl (for testing endpoints)
+- direnv (for environment variable management)
 
 ### Main Commands
 

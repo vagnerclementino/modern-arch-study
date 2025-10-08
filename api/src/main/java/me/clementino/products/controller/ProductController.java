@@ -26,7 +26,7 @@ import java.util.Optional;
  * Reference: <a href="https://docs.spring.io/spring-framework/docs/current/reference/html/web.html#mvc-controller">...</a>
  */
 @RestController
-@RequestMapping("/products")
+@RequestMapping("/v1/products")
 @RequiredArgsConstructor
 @Slf4j
 @Validated
