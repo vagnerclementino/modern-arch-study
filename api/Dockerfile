@@ -1,9 +1,9 @@
 # Spring Boot API Dockerfile
 # Reference: https://docs.docker.com/develop/dev-best-practices/
 
-# Base image with Java 25 JDK
-# Reference: https://hub.docker.com/_/openjdk
-FROM openjdk:25-jdk-slim
+# Base image with Java 25 JDK using Eclipse Temurin (more stable)
+# Reference: https://hub.docker.com/_/eclipse-temurin
+FROM eclipse-temurin:25-jdk
 
 # Create non-root user for security
 # Reference: https://docs.docker.com/develop/dev-best-practices/#dont-run-processes-as-root-inside-containers

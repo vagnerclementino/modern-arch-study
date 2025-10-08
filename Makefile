@@ -60,11 +60,21 @@ setup-images: ## Create sample product images for NGINX static serving
 	@echo "$(GREEN)✓ Product images created in proxy/images/$(RESET)"
 
 # Compile Java API
-compile-api: ## Compile Java API with Maven
-	@echo "$(YELLOW)Compiling Java API with Maven...$(RESET)"
+build-artifact: ## Build Java API artifact (JAR) with Maven
+	@echo "$(YELLOW)Building Java API artifact with Maven...$(RESET)"
 	@echo "$(BLUE)Educational Note:$(RESET) Building Spring Boot JAR for containerization"
 	cd api && mvn clean package -DskipTests
-	@echo "$(GREEN)✓ API compiled successfully$(RESET)"
+	@echo "$(GREEN)✓ API artifact built successfully$(RESET)"
+
+# Build Docker image for API
+build-image: build-artifact ## Build Docker image for API
+	@echo "$(YELLOW)Building Docker image for API...$(RESET)"
+	@echo "$(BLUE)Educational Note:$(RESET) Creating containerized API with non-root user"
+	docker build -t products-api:latest ./api
+	@echo "$(GREEN)✓ API Docker image built successfully$(RESET)"
+
+# Compile Java API (deprecated - use build-artifact)
+compile-api: build-artifact ## Compile Java API with Maven (deprecated - use build-artifact)
 
 # Build all Docker images
 # Docker Compose build reference: https://docs.docker.com/compose/reference/build/
