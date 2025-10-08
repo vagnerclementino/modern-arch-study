@@ -59,9 +59,16 @@ setup-images: ## Create sample product images for NGINX static serving
 	@echo "UI/UX Design Course Image" > proxy/images/ui-ux-design.jpg
 	@echo "$(GREEN)✓ Product images created in proxy/images/$(RESET)"
 
+# Compile Java API
+compile-api: ## Compile Java API with Maven
+	@echo "$(YELLOW)Compiling Java API with Maven...$(RESET)"
+	@echo "$(BLUE)Educational Note:$(RESET) Building Spring Boot JAR for containerization"
+	cd api && mvn clean package -DskipTests
+	@echo "$(GREEN)✓ API compiled successfully$(RESET)"
+
 # Build all Docker images
 # Docker Compose build reference: https://docs.docker.com/compose/reference/build/
-build: setup-images ## Build all Docker images for the services
+build: setup-images compile-api ## Build all Docker images for the services
 	@echo "$(YELLOW)Building Docker images for all services...$(RESET)"
 	@echo "$(BLUE)Educational Note:$(RESET) This builds custom images for API, Frontend, Proxy, and Load Balancer"
 	docker compose build --no-cache
