@@ -59,7 +59,7 @@ function initializeDatabase() {
                         "description": "Complete digital marketing course covering SEO, social media, and paid advertising strategies",
                         "price": 299.99,
                         "commission": 0.15,
-                        "imageUrl": "/images/digital-marketing-course.jpg",
+                        "imageUrl": "http://localhost/images/digital-marketing-course.jpg",
                         "dateCreated": new Date(),
                         "lastUpdated": new Date(),
                         "version": 0
@@ -70,7 +70,7 @@ function initializeDatabase() {
                         "description": "Full-stack web development bootcamp with React, Node.js, and MongoDB",
                         "price": 499.99,
                         "commission": 0.18,
-                        "imageUrl": "/images/web-dev-bootcamp.jpg",
+                        "imageUrl": "http://localhost/images/web-dev-bootcamp.jpg",
                         "dateCreated": new Date(),
                         "lastUpdated": new Date(),
                         "version": 0
@@ -81,7 +81,7 @@ function initializeDatabase() {
                         "description": "Introduction to data science with Python, pandas, and machine learning basics",
                         "price": 399.99,
                         "commission": 0.12,
-                        "imageUrl": "/images/data-science-fundamentals.jpg",
+                        "imageUrl": "http://localhost/images/data-science-fundamentals.jpg",
                         "dateCreated": new Date(),
                         "lastUpdated": new Date(),
                         "version": 0
@@ -92,7 +92,7 @@ function initializeDatabase() {
                         "description": "Learn to build mobile apps with React Native for iOS and Android",
                         "price": 349.99,
                         "commission": 0.16,
-                        "imageUrl": "/images/mobile-app-dev.jpg",
+                        "imageUrl": "http://localhost/images/mobile-app-dev.jpg",
                         "dateCreated": new Date(),
                         "lastUpdated": new Date(),
                         "version": 0
@@ -103,7 +103,7 @@ function initializeDatabase() {
                         "description": "Master cloud architecture with AWS, Docker, and Kubernetes",
                         "price": 599.99,
                         "commission": 0.19,
-                        "imageUrl": "/images/cloud-architecture.jpg",
+                        "imageUrl": "http://localhost/images/cloud-architecture.jpg",
                         "dateCreated": new Date(),
                         "lastUpdated": new Date(),
                         "version": 0
@@ -114,7 +114,7 @@ function initializeDatabase() {
                         "description": "Complete UI/UX design course with Figma, user research, and prototyping",
                         "price": 249.99,
                         "commission": 0.14,
-                        "imageUrl": "/images/ui-ux-design.jpg",
+                        "imageUrl": "http://localhost/images/ui-ux-design.jpg",
                         "dateCreated": new Date(),
                         "lastUpdated": new Date(),
                         "version": 0
