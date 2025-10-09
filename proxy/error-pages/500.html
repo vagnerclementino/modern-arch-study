@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>500 - Game Bug Detected</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #1a1a2e;
+            color: #00ff00;
+            font-family: 'Courier New', monospace;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .game-screen {
+            background: #000;
+            border: 4px solid #333;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 0 30px rgba(0, 255, 0, 0.3);
+        }
+        
+        .glitch {
+            position: relative;
+            font-size: 4rem;
+            font-weight: bold;
+            color: #ff0040;
+            text-shadow: 
+                2px 0 #00ffff,
+                -2px 0 #ff0040;
+            animation: glitch 0.3s infinite;
+            margin-bottom: 1rem;
+        }
+        
+        .bug-sprite {
+            width: 100px;
+            height: 100px;
+            background: #ff0040;
+            margin: 0 auto 1rem;
+            position: relative;
+            animation: bug-move 1s infinite alternate;
+        }
+        
+        .bug-sprite::before,
+        .bug-sprite::after {
+            content: '';
+            position: absolute;
+            background: #ff0040;
+        }
+        
+        .bug-sprite::before {
+            width: 20px;
+            height: 20px;
+            top: 20px;
+            left: 20px;
+            border-radius: 50%;
+        }
+        
+        .bug-sprite::after {
+            width: 20px;
+            height: 20px;
+            top: 20px;
+            right: 20px;
+            border-radius: 50%;
+        }
+        
+        .error-message {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: #00ff00;
+        }
+        
+        .debug-info {
+            font-size: 0.9rem;
+            color: #ffff00;
+            margin-bottom: 2rem;
+            text-align: left;
+            background: #111;
+            padding: 1rem;
+            border-radius: 5px;
+        }
+        
+        .retry-btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #00ff00;
+            color: #000;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            animation: blink 1s infinite;
+        }
+        
+        .retry-btn:hover {
+            background: #ffff00;
+            transform: scale(1.1);
+        }
+        
+        .pixels {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .pixel {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #ff0040;
+            animation: pixel-fall 3s infinite linear;
+        }
+        
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+        
+        @keyframes bug-move {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-10px) rotate(5deg); }
+        }
+        
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0.5; }
+        }
+        
+        @keyframes pixel-fall {
+            0% { 
+                transform: translateY(-100vh);
+                opacity: 1;
+            }
+            100% { 
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="pixels" id="pixels"></div>
+    
+    <div class="game-screen">
+        <div class="glitch">ERROR 500</div>
+        <div class="bug-sprite"></div>
+        <div class="error-message">CRITICAL BUG DETECTED!</div>
+        <div class="debug-info">
+            > System.exe has encountered an unexpected error<br>
+            > Memory corruption detected at 0x7FF6B2C4A000<br>
+            > Stack overflow in main thread<br>
+            > Attempting to recover...
+        </div>
+        <a href="/" class="retry-btn">RESPAWN</a>
+    </div>
+
+    <script>
+        // Generate falling pixels
+        const pixelsContainer = document.getElementById('pixels');
+        setInterval(() => {
+            const pixel = document.createElement('div');
+            pixel.className = 'pixel';
+            pixel.style.left = Math.random() * 100 + '%';
+            pixel.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            pixelsContainer.appendChild(pixel);
+            
+            setTimeout(() => {
+                pixel.remove();
+            }, 5000);
+        }, 200);
+    </script>
+</body>
+</html>

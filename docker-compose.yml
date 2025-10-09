@@ -1,6 +1,6 @@
 # Docker Compose file for scalable architecture study project
 # Educational project demonstrating modern microservices architecture
-# 
+#
 # Official Docker Compose documentation: https://docs.docker.com/compose/
 # Compose file reference: https://docs.docker.com/compose/compose-file/
 
@@ -60,7 +60,7 @@ services:
   # Spring Boot API instances - Multiple instances for load balancing demonstration
   # Spring Boot documentation: https://spring.io/projects/spring-boot
   # Spring Boot with Docker: https://spring.io/guides/gs/spring-boot-docker/
-  
+
   # API Instance 1
   api1:
     build: ./api
@@ -213,20 +213,22 @@ services:
   # NGINX Reverse Proxy - Web server and reverse proxy
   # NGINX documentation: https://nginx.org/en/docs/
   # NGINX Docker image: https://hub.docker.com/_/nginx
-  nginx:
+  proxy:
     build: ./proxy
-    container_name: nginx
+    container_name: proxy
     ports:
-      - "80:80"  # Standard HTTP port
+      - "8080:80"  # Use port 8080 to avoid conflicts
     volumes:
+      # Custom NGINX configuration
+      - ./proxy/nginx.conf:/etc/nginx/nginx.conf:ro
       # Static file serving for product images
       # NGINX serving static content: https://nginx.org/en/docs/beginners_guide.html#static
       - ./proxy/images:/usr/share/nginx/html/images
-    depends_on:
-      frontend:
-        condition: service_healthy
-      kong:
-        condition: service_healthy
+    # depends_on:
+    #   frontend:
+    #     condition: service_healthy
+    #   kong:
+    #     condition: service_healthy
     networks:
       - frontend
     # NGINX health check endpoint (configured in nginx.conf)
