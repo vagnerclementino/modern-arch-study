@@ -76,9 +76,16 @@ build-image: build-artifact ## Build Docker image for API
 # Compile Java API (deprecated - use build-artifact)
 compile-api: build-artifact ## Compile Java API with Maven (deprecated - use build-artifact)
 
+# Build React frontend
+build-frontend: ## Build React frontend with npm
+	@echo "$(YELLOW)Building React frontend with npm...$(RESET)"
+	@echo "$(BLUE)Educational Note:$(RESET) Building React SPA for production"
+	cd app && npm install && npm run build
+	@echo "$(GREEN)✓ Frontend built successfully$(RESET)"
+
 # Build all Docker images
 # Docker Compose build reference: https://docs.docker.com/compose/reference/build/
-build: setup-images compile-api ## Build all Docker images for the services
+build: setup-images build-artifacts ## Build all Docker images for the services
 	@echo "$(YELLOW)Building Docker images for all services...$(RESET)"
 	@echo "$(BLUE)Educational Note:$(RESET) This builds custom images for API, Frontend, Proxy, and Load Balancer"
 	docker compose build --no-cache

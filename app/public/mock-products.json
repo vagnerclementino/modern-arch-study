@@ -1,0 +1,62 @@
+[
+  {
+    "id": "1",
+    "name": "Digital Marketing Course",
+    "description": "Complete digital marketing course covering SEO, social media, and paid advertising strategies",
+    "price": 299.99,
+    "commission": 0.15,
+    "imageUrl": "http://localhost:8080/images/digital-marketing-course.jpg",
+    "dateCreated": "2025-10-08T01:19:27.782",
+    "lastUpdated": "2025-10-08T01:19:27.782"
+  },
+  {
+    "id": "2",
+    "name": "Web Development Bootcamp",
+    "description": "Full-stack web development bootcamp with React, Node.js, and MongoDB",
+    "price": 499.99,
+    "commission": 0.18,
+    "imageUrl": "http://localhost:8080/images/web-dev-bootcamp.jpg",
+    "dateCreated": "2025-10-08T01:19:27.782",
+    "lastUpdated": "2025-10-08T01:19:27.782"
+  },
+  {
+    "id": "3",
+    "name": "Data Science Fundamentals",
+    "description": "Introduction to data science with Python, pandas, and machine learning basics",
+    "price": 399.99,
+    "commission": 0.12,
+    "imageUrl": "http://localhost:8080/images/data-science-fundamentals.jpg",
+    "dateCreated": "2025-10-08T01:19:27.782",
+    "lastUpdated": "2025-10-08T01:19:27.782"
+  },
+  {
+    "id": "4",
+    "name": "Mobile App Development",
+    "description": "Learn to build mobile apps with React Native for iOS and Android",
+    "price": 349.99,
+    "commission": 0.16,
+    "imageUrl": "http://localhost:8080/images/mobile-app-dev.jpg",
+    "dateCreated": "2025-10-08T01:19:27.782",
+    "lastUpdated": "2025-10-08T01:19:27.782"
+  },
+  {
+    "id": "5",
+    "name": "Cloud Architecture Masterclass",
+    "description": "Master cloud architecture with AWS, Docker, and Kubernetes",
+    "price": 599.99,
+    "commission": 0.19,
+    "imageUrl": "http://localhost:8080/images/cloud-architecture.jpg",
+    "dateCreated": "2025-10-08T01:19:27.782",
+    "lastUpdated": "2025-10-08T01:19:27.782"
+  },
+  {
+    "id": "6",
+    "name": "UI/UX Design Course",
+    "description": "Complete UI/UX design course with Figma, user research, and prototyping",
+    "price": 249.99,
+    "commission": 0.14,
+    "imageUrl": "http://localhost:8080/images/ui-ux-design.jpg",
+    "dateCreated": "2025-10-08T01:19:27.782",
+    "lastUpdated": "2025-10-08T01:19:27.782"
+  }
+]

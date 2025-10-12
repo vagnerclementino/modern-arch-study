@@ -227,7 +227,7 @@ After running `make start`, the following endpoints will be available:
 
 | Service | URL | Description |
 |---------|-----|-------------|
-| **Frontend** | http://localhost | React SPA served by NGINX |
+| **Frontend** | http://localhost:8080 | React SPA served by NGINX |
 | **Kong Gateway** | http://localhost:8000 | API Gateway endpoint |
 | **Kong Admin** | http://localhost:8001 | Kong administration API |
 | **HAProxy Stats** | http://localhost:8080/stats | Load balancer statistics |
@@ -249,16 +249,16 @@ After running `make start`, the following endpoints will be available:
 
 ```bash
 # Product listing through complete architecture
-curl http://localhost/api/products
+curl http://localhost:8080/api/products
 
 # Direct Kong Gateway access
 curl http://localhost:8000/products
 
 # Static image serving (cached by NGINX)
-curl http://localhost/images/digital-marketing-course.jpg
+curl http://localhost:8080/images/digital-marketing-course.jpg
 
 # Admin panel (blocked externally - returns error)
-curl http://localhost/admin
+curl http://localhost:8080/admin
 ```
 
 ## 🛠️ Development Commands
